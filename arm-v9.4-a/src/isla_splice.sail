@@ -27,3 +27,14 @@ function isla_main_hook() = {
     __emulator_termination_opcode = Some(0x00000000);
     isla_reset_registers();
 }
+
+// Stop before fetching at one of the thread's termination addresses
+// (litmus breakpoints and the end of the thread's code).
+
+val isla_termination_pc = "termination_pc" : bits(64) -> bool
+
+val isla_cycle_hook : unit -> unit
+
+function isla_cycle_hook() = {
+    if isla_termination_pc(_PC) then exit()
+}

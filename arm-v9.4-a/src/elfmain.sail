@@ -61,6 +61,10 @@ function step_model() = {
 val isla_main_hook : unit -> unit
 function isla_main_hook() = ()
 
+// Hook for Isla, called before every cycle
+val isla_cycle_hook : unit -> unit
+function isla_cycle_hook() = ()
+
 function main() = {
   try {
     let verbosity = __GetVerbosity();
@@ -68,6 +72,7 @@ function main() = {
 
     isla_main_hook();
 
+    isla_cycle_hook();
     check_cycle_count();
     while true do {
       if verbosity[0] == bitone then {
@@ -89,6 +94,7 @@ function main() = {
                 concat_str(if __BranchTaken then " branch taken" else "",
                 "\n"))))));
       };
+      isla_cycle_hook();
       check_cycle_count();
     }
   } catch {
