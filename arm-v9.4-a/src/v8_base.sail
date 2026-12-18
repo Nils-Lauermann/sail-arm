@@ -20741,6 +20741,10 @@ function AArch64_S1TTWParamsEL2 ss = {
     } else {
         walkparams.amec = 0b0
     };
+    // Regime_EL2 does not support VMSAv9-128
+    walkparams.d128 = 0b0;
+    walkparams.skl = 0b00;
+    walkparams.disch = 0b0;
     return(walkparams)
 }
 
